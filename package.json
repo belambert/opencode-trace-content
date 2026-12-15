@@ -46,8 +46,8 @@
   "devDependencies": {
     "@opencode/plugin": "2.5.1",
     "@types/bun": "^1.2.0",
-    "effect": "4.1.0",
+    "effect": "4.2.1",
     "prettier": "^3.6.0",
-    "typescript": "^5.9.0"
+    "typescript": "^7.0.2"
   }
 }
