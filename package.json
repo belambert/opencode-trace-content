@@ -1,0 +1,53 @@
+{
+  "name": "opencode-trace-content",
+  "version": "0.1.0",
+  "description": "Adds prompts, replies and tool input/output to OpenCode's built-in OpenTelemetry spans",
+  "license": "MIT",
+  "author": "Ben Lambert",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/belambert/opencode-trace-content.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opentelemetry",
+    "openinference",
+    "phoenix",
+    "tracing"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target bun --packages external",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "bun run build"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.5.0",
+    "effect": "^4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    },
+    "effect": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.5.1",
+    "@types/bun": "^1.2.0",
+    "effect": "4.1.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0"
+  }
+}
