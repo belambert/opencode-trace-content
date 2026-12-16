@@ -14,8 +14,9 @@ export default Plugin.define({
 
       yield* ctx.session.hook("http.request", (event) =>
         onSpan("SessionStep.attempt", async (span) => {
-          const { messages = [], tools = [] } = JSON.parse(await event.request.clone().text())
+          const { messages = [], tools = [], ...params } = JSON.parse(await event.request.clone().text())
           span.attribute("gen_ai.input.messages", JSON.stringify(recent(messages.map(toGenAI))))
+          span.attribute("llm.invocation_parameters", json(params))
           if (withTools && tools.length)
             span.attribute("gen_ai.tool.definitions", JSON.stringify(tools.map(toolDefinition)))
           const prompt = messages.findLast((m: any) => m.role === "user")
