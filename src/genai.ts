@@ -24,6 +24,14 @@ export const toolCall = (call: any) => ({
   arguments: clip(call.function.arguments),
 })
 
+/** Converts an OpenAI tool definition to GenAI's flat shape. */
+export const toolDefinition = ({ type, function: fn }: any) => ({
+  type,
+  name: fn.name,
+  description: clip(fn.description ?? ""),
+  parameters: fn.parameters,
+})
+
 /** Keeps the system prompt and the newest messages that fit. */
 export function recent(messages: any[]) {
   const system = messages.filter((m) => m.role === "system")

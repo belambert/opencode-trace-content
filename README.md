@@ -4,11 +4,11 @@ An [OpenCode](https://opencode.ai) plugin that adds the text of a session to Ope
 
 It writes the [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) message attributes and [OpenInference](https://github.com/Arize-ai/openinference) input and output values, so [Phoenix](https://github.com/Arize-ai/phoenix) shows each model call as a conversation.
 
-| Span                  | Attributes added                                                                                                |
-| --------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `SessionRunner.drain` | `input.value` (the user's prompt), `output.value` (the final answer)                                            |
-| `SessionStep.attempt` | `gen_ai.input.messages` (system prompt and history), `gen_ai.output.messages` (reply, reasoning and tool calls) |
-| `Tool.execute`        | `input.value` (arguments as JSON), `output.value` (result or error)                                             |
+| Span                  | Attributes added                                                                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SessionRunner.drain` | `input.value` (the user's prompt), `output.value` (the final answer)                                                                                                    |
+| `SessionStep.attempt` | `gen_ai.input.messages` (system prompt and history), `gen_ai.output.messages` (reply, reasoning and tool calls), `gen_ai.tool.definitions` (tools offered to the model) |
+| `Tool.execute`        | `input.value` (arguments as JSON), `output.value` (result or error)                                                                                                     |
 
 ## Requirements
 
@@ -31,6 +31,20 @@ Then point OpenCode's built-in exporter at an OTLP/HTTP endpoint before starting
     export OTEL_RESOURCE_ATTRIBUTES=openinference.project.name=opencode
 
 Add `OTEL_EXPORTER_OTLP_HEADERS=authorization=Bearer <token>` if the endpoint needs a key. Use a plain space after `Bearer`: OpenCode sends header values as written and doesn't decode `%20`.
+
+## Options
+
+Pass options with the object form of the plugin entry:
+
+```json
+{
+  "plugins": [{ "package": "opencode-trace-content", "options": { "toolDefinitions": false } }]
+}
+```
+
+| Option            | Default | Effect                                                                                                         |
+| ----------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
+| `toolDefinitions` | `true`  | Records each model call's tool definitions. They are the same on every call, so turn this off to shrink spans. |
 
 ## Notes
 
