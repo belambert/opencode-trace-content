@@ -1,5 +1,8 @@
 # opencode-trace-content
 
+[![npm](https://img.shields.io/npm/v/opencode-trace-content)](https://www.npmjs.com/package/opencode-trace-content)
+[![test](https://github.com/belambert/opencode-trace-content/actions/workflows/test.yml/badge.svg)](https://github.com/belambert/opencode-trace-content/actions/workflows/test.yml)
+
 An [OpenCode](https://opencode.ai) plugin that adds the text of a session to OpenCode's built-in OpenTelemetry traces. OpenCode records spans for each turn, model call and tool run, with timing, models and token counts, but leaves out prompts, replies and tool output. This plugin fills them in, on the same spans, from hooks that run inside them.
 
 It writes the [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) message attributes and [OpenInference](https://github.com/Arize-ai/openinference) input and output values, so [Phoenix](https://github.com/Arize-ai/phoenix) shows each model call as a conversation.
