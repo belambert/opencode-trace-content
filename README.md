@@ -7,11 +7,11 @@ An [OpenCode](https://opencode.ai) plugin that adds the text of a session to Ope
 
 It writes the [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) message attributes and [OpenInference](https://github.com/Arize-ai/openinference) input and output values, so [Phoenix](https://github.com/Arize-ai/phoenix) shows each model call as a conversation.
 
-| Span                  | Attributes added                                                                                                                                                        |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SessionRunner.drain` | `input.value` (the user's prompt), `output.value` (the final answer)                                                                                                    |
-| `SessionStep.attempt` | `gen_ai.input.messages` (system prompt and history), `gen_ai.output.messages` (reply, reasoning and tool calls), `gen_ai.tool.definitions` (tools offered to the model) |
-| `Tool.execute`        | `input.value` (arguments as JSON), `output.value` (result or error)                                                                                                     |
+| Span                  | Attributes added                                                                                                                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SessionRunner.drain` | `input.value` (the user's prompt), `output.value` (the final answer)                                                                                                                                                                                               |
+| `SessionStep.attempt` | `gen_ai.input.messages` (system prompt and history), `gen_ai.output.messages` (reply, reasoning and tool calls), `gen_ai.tool.definitions` (tools offered to the model), `llm.invocation_parameters` (the request's other settings, such as model and temperature) |
+| `Tool.execute`        | `input.value` (arguments as JSON), `output.value` (result or error)                                                                                                                                                                                                |
 
 ## Requirements
 
@@ -70,7 +70,6 @@ Releases are published to npm by `.github/workflows/publish.yml` when a GitHub r
 
 Fill in the [OpenInference](https://github.com/Arize-ai/openinference/tree/main/spec) attributes that are still missing in Phoenix. Span kinds, `session.id`, model and provider, finish reason, token counts, the `llm.*` message lists and `llm.tools` already arrive, derived from OpenCode's and this plugin's GenAI attributes.
 
-- [ ] Record `llm.invocation_parameters` (temperature, max tokens and so on) from the request body.
 - [ ] Set `input.value` and `output.value` on LLM spans, not only on the turn span.
 - [ ] Set `tool.description` and `tool.parameters` on tool spans, from the matching tool definition.
 - [ ] Record reasoning tokens as `llm.token_count.completion_details.reasoning`.
