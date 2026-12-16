@@ -1,6 +1,6 @@
 {
   "name": "opencode-trace-content",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Adds prompts, replies and tool input/output to OpenCode's built-in OpenTelemetry spans",
   "license": "MIT",
   "author": "Ben Lambert",
