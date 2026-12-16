@@ -68,17 +68,12 @@ Releases are published to npm by `.github/workflows/publish.yml` when a GitHub r
 
 ## TODO
 
-Fill in the [OpenInference](https://github.com/Arize-ai/openinference/tree/main/spec) attributes the plugin doesn't set yet. Some may already come from OpenCode's own spans under GenAI names, so check a real trace first.
+Fill in the [OpenInference](https://github.com/Arize-ai/openinference/tree/main/spec) attributes that are still missing in Phoenix. Span kinds, `session.id`, model and provider, finish reason, token counts, the `llm.*` message lists and `llm.tools` already arrive, derived from OpenCode's and this plugin's GenAI attributes.
 
-- [ ] Set the required `openinference.span.kind` on every span: `CHAIN` or `AGENT` on `SessionRunner.drain`, `LLM` on `SessionStep.attempt` and `TOOL` on `Tool.execute`.
-- [ ] Set `session.id` from OpenCode's session, so Phoenix groups a session's turns together.
-- [ ] Set the required `llm.system` on LLM spans, plus `llm.model_name` and `llm.provider`.
 - [ ] Record `llm.invocation_parameters` (temperature, max tokens and so on) from the request body.
-- [ ] Record `llm.finish_reason`, which is collected but only kept inside `gen_ai.output.messages`.
-- [ ] Write `llm.input_messages`, `llm.output_messages` and `llm.tools` as flattened keys, alongside the GenAI attributes.
-- [ ] Record `llm.token_count.prompt`, `.completion` and `.total`, with `prompt_details` (cache reads and writes) and `completion_details` (reasoning).
 - [ ] Set `input.value` and `output.value` on LLM spans, not only on the turn span.
-- [ ] Set `tool.name`, `tool.id`, `tool.description`, `tool.parameters` and `output.mime_type` on tool spans.
+- [ ] Set `tool.description` and `tool.parameters` on tool spans, from the matching tool definition.
+- [ ] Record reasoning tokens as `llm.token_count.completion_details.reasoning`.
 - [ ] Consider `user.id`, `metadata` and `tag.tags`. `llm.cost.*` needs price data the plugin doesn't have.
 
 ## License
