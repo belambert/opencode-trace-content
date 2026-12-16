@@ -2,17 +2,22 @@
 // spans, from hooks that run inside them.
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
-import { clip, json, recent, text, toGenAI } from "./genai.ts"
+import { clip, json, recent, text, toGenAI, toolDefinition } from "./genai.ts"
 import { collect, type Reply, toOutputMessages } from "./stream.ts"
 
 export default Plugin.define({
   id: "trace-content",
   effect: (ctx) =>
     Effect.gen(function* () {
+      // the same on every call, so large traces can opt out
+      const withTools = ctx.options.toolDefinitions !== false
+
       yield* ctx.session.hook("http.request", (event) =>
         onSpan("SessionStep.attempt", async (span) => {
-          const { messages = [] } = JSON.parse(await event.request.clone().text())
+          const { messages = [], tools = [] } = JSON.parse(await event.request.clone().text())
           span.attribute("gen_ai.input.messages", JSON.stringify(recent(messages.map(toGenAI))))
+          if (withTools && tools.length)
+            span.attribute("gen_ai.tool.definitions", JSON.stringify(tools.map(toolDefinition)))
           const prompt = messages.findLast((m: any) => m.role === "user")
           if (prompt) ancestor(span, "SessionRunner.drain")?.attribute("input.value", clip(text(prompt.content)))
         }),

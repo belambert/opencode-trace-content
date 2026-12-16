@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { clip, MAX_HISTORY, MAX_TEXT, recent, text, toGenAI } from "../src/genai.ts"
+import { clip, MAX_HISTORY, MAX_TEXT, recent, text, toGenAI, toolDefinition } from "../src/genai.ts"
 
 describe("toGenAI", () => {
   test("maps text, tool calls and tool results", () => {
@@ -15,6 +15,18 @@ describe("toGenAI", () => {
     expect(toGenAI({ role: "tool", tool_call_id: "c1", content: "hi" })).toEqual({
       role: "tool",
       parts: [{ type: "tool_call_response", id: "c1", response: "hi" }],
+    })
+  })
+})
+
+describe("toolDefinition", () => {
+  test("flattens the function and keeps its schema", () => {
+    const parameters = { type: "object", properties: { path: { type: "string" } } }
+    expect(toolDefinition({ type: "function", function: { name: "read", description: "reads", parameters } })).toEqual({
+      type: "function",
+      name: "read",
+      description: "reads",
+      parameters,
     })
   })
 })
